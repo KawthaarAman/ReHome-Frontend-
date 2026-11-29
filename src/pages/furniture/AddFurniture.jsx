@@ -10,9 +10,9 @@ function AddFurniture() {
     title: "",
     description: "",
     price: "",
-    image: "",
+    imageUrl: "",
     condition: "",
-    location: "",
+    location: null,
     category: "",
     status: ""
   });
@@ -22,15 +22,31 @@ function AddFurniture() {
    function handleChange(event){
         setFormData({...formData, [event.target.name]:event.target.value})
     }
-    async function handleSubmit(event){
-        event.preventDefault()
-        console.log('Form Submitted')
-        
-        const createdFurniture = await createNewFurniture(formData)
+   async function handleSubmit(event) {
+    event.preventDefault();
 
-        navigate('/furniture')
-  }
-  
+    console.log("Form Submitted");
+
+    try {
+        if (!formData.location) {
+            alert("Please select a location");
+            return;
+        }
+
+        const createdFurniture = await createNewFurniture({
+            ...formData,
+            price: Number(formData.price)
+        });
+
+        console.log(createdFurniture);
+
+        navigate("/Furniture");
+
+    } catch (error) {
+        console.log("Error:", error);
+        alert("Failed to add furniture");
+    }
+}
 
 
 
@@ -54,12 +70,11 @@ function AddFurniture() {
                     <label>Condition</label>
                     <select value={formData.condition} name="condition" onChange={handleChange}>
                         <option value="">Select condition</option>
-                        <option value="new">New</option>
-                        <option value="used">like new</option>
-                        <option value="used-good">Used - Good</option>
-                        <option value="used-fair">Used - Fair</option>
-                        <option value="used-poor">Used - Poor</option>
-                        <option value="refurbished">Refurbished</option>
+                        <option value="New">New</option>
+                        <option value="Like New">Like New</option>
+                        <option value="Good">Good</option>
+                        <option value="Fair">Fair</option>
+                        <option value="Poor">Poor</option>
 
                     </select>
                 
@@ -93,9 +108,23 @@ function AddFurniture() {
                     <LocationPicker location={formData.location} setLocation={(location) => setFormData({...formData, location})} />
                 </div>
                 <div>
-                    <label>Image URL</label>
-                    <input type="text" value={formData.image} name="image" onChange={handleChange} />
-                </div>
+    <label>Image URL</label>
+    <input
+        type="text"
+        name="imageUrl"
+        value={formData.imageUrl}
+        onChange={handleChange}
+    />
+</div>
+<div>
+    <label>Owner</label>
+    <input
+        type="text"
+        name="owner"
+        value={formData.owner}
+        onChange={handleChange}
+    />
+</div>
                 <button type="submit">Add Furniture</button>
             </form>
         </div>
