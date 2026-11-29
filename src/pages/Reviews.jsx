@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import api from "../services/api";
-import { useAuth } from "../context/AuthContext";
+import { useEffect, useState } from "react"
+import api from "../services/api"
+import { useAuth } from "../context/AuthContext"
 
 function Reviews() {
   const { user } = useAuth()
@@ -13,6 +13,10 @@ function Reviews() {
   // Reviews about the logged-in user
   const [myReviews, setMyReviews] = useState([])
   const [myReviewsLoading, setMyReviewsLoading] = useState(true)
+
+  // Users for the dropdown
+  const [users, setUsers] = useState([])
+  const [usersLoading, setUsersLoading] = useState(true)
 
   // Add review states
   const [reviewedUser, setReviewedUser] = useState("")
@@ -34,7 +38,7 @@ function Reviews() {
     const getReviews = async () => {
       try {
         const response = await api.get("/api/reviews")
-        setReviews(response.data);
+        setReviews(response.data)
       } catch (error) {
         console.log("Reviews error:", error.response?.data || error.message)
         setError("Failed to load reviews.")
@@ -75,13 +79,35 @@ function Reviews() {
     getMyReviews()
   }, [user])
 
+  // Get users for the dropdown
+  useEffect(() => {
+    const getUsers = async () => {
+      if (!user) {
+        setUsersLoading(false)
+        return
+      }
+
+      try {
+        const response = await api.get("/api/reviews/users")
+        setUsers(response.data)
+      } catch (error) {
+        console.log("Users error:", error.response?.data || error.message)
+        setError("Failed to load users.")
+      } finally {
+        setUsersLoading(false)
+      }
+    }
+
+    getUsers()
+  }, [user])
+
   // Add a review
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError("")
     setSuccess("")
 
-    if (!reviewedUser.trim() || !comment.trim()) {
+    if (!reviewedUser || !comment.trim()) {
       setError("Please fill in all fields.")
       return
     }
@@ -90,14 +116,22 @@ function Reviews() {
       setSubmitting(true)
 
       await api.post("/api/reviews", {
-        reviewedUser: reviewedUser.trim(),
+        reviewedUser: reviewedUser,
         rating: Number(rating),
-        comment: comment.trim(),
+        comment: comment.trim()
       })
 
       // Refresh reviews to get populated user details
       const refreshedReviews = await api.get("/api/reviews")
       setReviews(refreshedReviews.data)
+
+      // Refresh reviews about the logged-in user
+      const userId = user?._id || user?.id
+
+      if (userId) {
+        const myReviewsResponse = await api.get(`/api/reviews/${userId}`)
+        setMyReviews(myReviewsResponse.data)
+      }
 
       setReviewedUser("")
       setRating("5")
@@ -152,7 +186,7 @@ function Reviews() {
 
       await api.put(`/api/reviews/${reviewId}`, {
         rating: Number(editRating),
-        comment: editComment.trim(),
+        comment: editComment.trim()
       })
 
       setReviews((prevReviews) =>
@@ -161,7 +195,7 @@ function Reviews() {
             ? {
                 ...review,
                 rating: Number(editRating),
-                comment: editComment.trim(),
+                comment: editComment.trim()
               }
             : review
         )
@@ -175,13 +209,13 @@ function Reviews() {
     } finally {
       setSavingEdit(false)
     }
-  };
+  }
 
   // Delete a review
   const handleDeleteReview = async (reviewId) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this review?"
-    );
+    )
 
     if (!confirmDelete) return
 
@@ -195,7 +229,7 @@ function Reviews() {
 
       setReviews((prevReviews) =>
         prevReviews.filter((review) => review._id !== reviewId)
-      );
+      )
 
       setSuccess("Review deleted successfully!")
     } catch (error) {
@@ -225,19 +259,34 @@ function Reviews() {
 
           <form onSubmit={handleSubmit}>
             <div>
-              <label htmlFor="reviewedUser">User ID</label>
-              <input
+              <label htmlFor="reviewedUser">Select User</label>
+
+              <select
                 id="reviewedUser"
-                type="text"
                 value={reviewedUser}
                 onChange={(e) => setReviewedUser(e.target.value)}
-                placeholder="Enter the user's ID"
                 required
-              />
+                disabled={usersLoading || users.length === 0}
+              >
+                <option value="">
+                  {usersLoading
+                    ? "Loading users..."
+                    : users.length === 0
+                      ? "No users available"
+                      : "Choose a user"}
+                </option>
+
+                {users.map((reviewUser) => (
+                  <option key={reviewUser._id} value={reviewUser._id}>
+                    {reviewUser.username}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>
               <label htmlFor="rating">Rating</label>
+
               <select
                 id="rating"
                 value={rating}
@@ -253,6 +302,7 @@ function Reviews() {
 
             <div>
               <label htmlFor="comment">Comment</label>
+
               <textarea
                 id="comment"
                 value={comment}
@@ -324,6 +374,7 @@ function Reviews() {
                     <h3>Edit Review</h3>
 
                     <label>Rating</label>
+
                     <select
                       value={editRating}
                       onChange={(e) => setEditRating(e.target.value)}
@@ -336,6 +387,7 @@ function Reviews() {
                     </select>
 
                     <label>Comment</label>
+
                     <textarea
                       value={editComment}
                       onChange={(e) => setEditComment(e.target.value)}
