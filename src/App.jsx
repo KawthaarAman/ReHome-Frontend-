@@ -5,6 +5,16 @@ import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/auth/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
+
+
+
+import AllFurniture from "./pages/furniture/AllFurniture";
+import AddFurniture from "./pages/furniture/AddFurniture";
+import MyFurniture from "./pages/furniture/MyFurniture";
+import FurnitureDetails from "./pages/furniture/FurnitureDetails";
+import EditFurniture from "./pages/furniture/EditFurniture";
+
+
 function App() {
   return (
     <div>
@@ -14,6 +24,11 @@ function App() {
         <Route path="/sign-up" element={<SignupPage />} />
         <Route path="/sign-in" element={<SignInPage />} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/furniture/add" element={<ProtectedRoute><AddFurniture /></ProtectedRoute>} />
+        <Route path="/furniture/my" element={<ProtectedRoute><MyFurniture /></ProtectedRoute>} />
+        <Route path="/furniture/:id" element={<ProtectedRoute><FurnitureDetails /></ProtectedRoute>} />
+        <Route path="/furniture/:id/edit" element={<ProtectedRoute><EditFurniture /></ProtectedRoute>} />
+        <Route path="/furniture" element={<ProtectedRoute><AllFurniture /></ProtectedRoute>} />
       </Routes>
     </div>
   );
