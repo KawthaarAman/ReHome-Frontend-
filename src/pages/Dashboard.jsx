@@ -70,11 +70,6 @@ function Dashboard() {
       className: "rejected",
     },
     {
-      label: "Cancelled",
-      value: exchangeStats?.cancelledExchanges ?? 0,
-      className: "cancelled",
-    },
-    {
       label: "Completed",
       value: exchangeStats?.completedExchanges ?? 0,
       className: "completed",
