@@ -54,9 +54,9 @@ function Favorites() {
   // Error state
   if (error && favorites.length === 0) {
     return (
-      <main>
+      <main className="favorites-page">
         <h1>My Favorites</h1>
-        <p>{error}</p>
+        <p className="error-message">{error}</p>
       </main>
     )
   }
@@ -65,6 +65,7 @@ function Favorites() {
     <main className="favorites-page">
       <h1>My Favorites</h1>
       <p>Furniture you saved for later.</p>
+      {error && <p className="error-message">{error}</p>}
 
       {favorites.length === 0 ? (
         <div className="favorites-empty">
