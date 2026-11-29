@@ -1,12 +1,12 @@
-import React from "react";
+
 import LocationPicker from "../../components/LocationPicker";
-import { createNewFurniture } from "../../api/furniture";
+import { createNewFurniture } from "../../services/furniture";
 import { useNavigate } from "react-router"; 
 import { useState } from "react";
 
 function AddFurniture() {
   const navigate = useNavigate();
-  const [formData, setFormData] = React.useState({
+  const [formData, setFormData] = useState({
     title: "",
     description: "",
     price: "",
