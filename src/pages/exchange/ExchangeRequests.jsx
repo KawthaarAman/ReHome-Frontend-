@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getAllExchanges } from "../../services/exchangeService";
+import { deleteExchange, getAllExchanges, updateExchange } from "../../services/exchangeService";
 import { useAuth } from "../../context/AuthContext";
 import { Link } from "react-router"
 
@@ -16,6 +16,11 @@ function ExchangeRequests() {
         loadExchanges()
     },[])
 
+    const handleRespond = async (id, status)=>{
+        await updateExchange(id, {status})
+        loadExchanges()
+    }
+
   return (
     <div>
         <h1>All Exchanges</h1>
@@ -26,6 +31,8 @@ function ExchangeRequests() {
             <p>Offering: {oneExchange.offeredFurniture.title}</p>
             <p>{oneExchange.status}</p>
             <Link to={`/exchanges/${oneExchange._id}`}>See Details</Link>
+            <button onClick={handleRespond('accepted')}>Accept</button>
+            <button onClick={handleRespond('rejected')}>Reject</button>
         </div>
         )}
     </div>
