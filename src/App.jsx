@@ -6,13 +6,12 @@ import SignInPage from "./pages/auth/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 
-
-
 import AllFurniture from "./pages/furniture/AllFurniture";
 import AddFurniture from "./pages/furniture/AddFurniture";
 import MyFurniture from "./pages/furniture/MyFurniture";
 import FurnitureDetails from "./pages/furniture/FurnitureDetails";
 import EditFurniture from "./pages/furniture/EditFurniture";
+import Favorites from "./pages/Favorites";
 import ExchangeRequests from "./pages/exchange/ExchangeRequests";
 
 
@@ -30,6 +29,7 @@ function App() {
         <Route path="/furniture/:id" element={<ProtectedRoute><FurnitureDetails /></ProtectedRoute>} />
         <Route path="/furniture/:id/edit" element={<ProtectedRoute><EditFurniture /></ProtectedRoute>} />
         <Route path="/furniture" element={<ProtectedRoute><AllFurniture /></ProtectedRoute>} />
+        <Route path="/favorites" element={<ProtectedRoute><Favorites /></ProtectedRoute>}/>
         <Route path="/exchanges" element={<ProtectedRoute><ExchangeRequests /></ProtectedRoute>} />
       </Routes>
     </div>

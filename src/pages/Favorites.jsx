@@ -1,0 +1,107 @@
+import { useEffect, useState } from "react";
+import api from "../services/api";
+
+function Favorites() {
+  const [favorites, setFavorites] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState("")
+  const [deletingId, setDeletingId] = useState(null)
+
+  // Get user's favorites
+  useEffect(() => {
+    const getFavorites = async () => {
+      try {
+        const response = await api.get("/api/favorites")
+        setFavorites(response.data)
+      } catch (error) {
+        console.log("Favorites error:", error.response?.data || error.message)
+        setError("Failed to load favorites.")
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    getFavorites()
+  }, [])
+
+  // Remove a furniture item from favorites
+  const handleRemoveFavorite = async (favoriteId) => {
+    try {
+      setDeletingId(favoriteId)
+
+      await api.delete(`/api/favorites/${favoriteId}`)
+
+      setFavorites((prevFavorites) =>
+        prevFavorites.filter((favorite) => favorite._id !== favoriteId)
+      )
+    } catch (error) {
+      console.log("Remove favorite error:", error.response?.data || error.message)
+      setError("Failed to remove favorite.")
+    } finally {
+      setDeletingId(null)
+    }
+  }
+
+  // Loading state
+  if (loading) {
+    return (
+      <main>
+        <p>Loading favorites...</p>
+      </main>
+    )
+  }
+
+  // Error state
+  if (error && favorites.length === 0) {
+    return (
+      <main>
+        <h1>My Favorites</h1>
+        <p>{error}</p>
+      </main>
+    )
+  }
+
+  return (
+    <main className="favorites-page">
+      <h1>My Favorites</h1>
+      <p>Furniture you saved for later.</p>
+
+      {favorites.length === 0 ? (
+        <div className="favorites-empty">
+          <h2>No favorites yet</h2>
+          <p>You haven't added any furniture to your favorites.</p>
+        </div>
+      ) : (
+        <div className="favorites-grid">
+          {favorites.map((favorite) => (
+            <div className="favorite-card" key={favorite._id}>
+              <div className="favorite-card-content">
+                <h3>{favorite.furniture?.title || "Furniture item"}</h3>
+
+                <p>
+                  {favorite.furniture?.description ||
+                    "No description available."}
+                </p>
+
+                {favorite.furniture?.category && (
+                  <p>Category: {favorite.furniture.category}</p>
+                )}
+
+                <button
+                  onClick={() => handleRemoveFavorite(favorite._id)}
+                  disabled={deletingId === favorite._id}
+                >
+                  {deletingId === favorite._id
+                    ? "Removing..."
+                    : "Remove from Favorites"}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </main>
+  )
+}
+
+export default Favorites;
