@@ -1,0 +1,86 @@
+import { useState, useEffect } from "react";
+import { createExchange } from "../../services/exchangeService";
+import { getAllFurniture } from "../../services/furniture";
+import { useAuth } from "../../context/AuthContext"
+
+function ExchangeRequestForm({furniture}) {
+    const { user } = useAuth()
+    const [myFurniture, setMyFurniture] = useState([])
+    const [offeredFurniture, setOfferedFurniture] = useState('')
+    const [message, setMessage] = useState('')
+    const [error, setError] = useState('')
+    const [success, setSuccess] = useState('')
+
+    async function loadFurniture() {
+        try{
+            const response = await getAllFurniture()
+            const mine = response.filter((oneItem)=>String(oneItem.owner?._id??oneItem.owner) === String(user._id) && oneItem.status === 'Available')
+            setMyFurniture(mine)
+        }
+        catch(err){
+            setError(err)
+        }
+    }
+
+    useEffect(()=>{
+        if(user) loadFurniture()
+    },[user])
+
+    async function handleSubmit(event){
+        event.preventDefault()
+        setError('')
+        setSuccess('')
+      
+        try{
+            await createExchange({requestedFurniture: furniture._id, offeredFurniture, message})
+            
+            setSuccess('Exchange request sent')
+            setOfferedFurniture('')
+            setMessage('')
+        }
+        catch(err){
+            setError(err)
+        }
+    }
+
+  return (
+    <div>
+        <form onSubmit={handleSubmit}>
+            <h3>Request an exchange</h3>
+
+            {error && <p>{error}</p>}
+            {success && <p>{success}</p>}
+
+            {myFurniture.length === 0 ? (
+                <p>You need an available furniture item to offer.</p>
+            ):(
+                <>
+                    <label htmlFor="offeredFurniture">Choose what you want to offer</label>
+                    <select 
+                        name="offeredFurniture" 
+                        id="offeredFurniture"
+                        value={offeredFurniture}
+                        required
+                    >
+                        <option value=''>Select furniture</option>
+                        {myFurniture.map((oneItem)=>
+                            <option value={oneItem._id}>{oneItem.title}</option>
+                        )}
+                    </select>
+
+                    <label htmlFor="message">Message (optional)</label>
+                    <textarea 
+                        name="message" 
+                        id="message"
+                    />
+
+                    <button>Send Request</button>
+                </>
+            )    
+            }
+        </form>
+    </div>
+  )
+}
+
+export default ExchangeRequestForm
