@@ -6,7 +6,7 @@ export async function createExchange(exchangeBody) {
 }
 
 export async function getAllExchanges() {
-    const response = await api.get('/exchanges')
+    const response = await api.get('/api/exchanges')
     return response.data
 }
 
