@@ -13,6 +13,7 @@ import FurnitureDetails from "./pages/furniture/FurnitureDetails";
 import EditFurniture from "./pages/furniture/EditFurniture";
 import Favorites from "./pages/Favorites";
 import ExchangeRequests from "./pages/exchange/ExchangeRequests";
+import Reviews from "./pages/Reviews";
 
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
         <Route path="/furniture" element={<ProtectedRoute><AllFurniture /></ProtectedRoute>} />
         <Route path="/favorites" element={<ProtectedRoute><Favorites /></ProtectedRoute>}/>
         <Route path="/exchanges" element={<ProtectedRoute><ExchangeRequests /></ProtectedRoute>} />
+        <Route path="/reviews" element={<Reviews />}/>
       </Routes>
     </div>
   );
