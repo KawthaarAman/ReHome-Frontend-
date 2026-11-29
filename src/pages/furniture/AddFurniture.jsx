@@ -1,19 +1,36 @@
 import React from "react";
 import LocationPicker from "../../components/LocationPicker";
+import { createNewFurniture } from "../../api/furniture";
+import { useNavigate } from "react-router"; 
+import { useState } from "react";
 
 function AddFurniture() {
-  const [title, setTitle] = React.useState("");
-  const [description, setDescription] = React.useState("");
-  const [price, setPrice] = React.useState(""); 
-  const [image, setImage] = React.useState(""); 
-  const [condition, setCondition] = React.useState(""); 
-  const [location, setLocation] = React.useState(""); 
-  const [category, setCategory] = React.useState(""); 
-  const [status, setStatus] = React.useState(""); 
-  async function handleSubmit(e) {
-    e.preventDefault();
-    // Add furniture submission logic here
+  const navigate = useNavigate();
+  const [formData, setFormData] = React.useState({
+    title: "",
+    description: "",
+    price: "",
+    image: "",
+    condition: "",
+    location: "",
+    category: "",
+    status: ""
+  });
+
+
+
+   function handleChange(event){
+        setFormData({...formData, [event.target.name]:event.target.value})
+    }
+    async function handleSubmit(event){
+        event.preventDefault()
+        console.log('Form Submitted')
+        
+        const createdFurniture = await createNewFurniture(formData)
+
+        navigate('/furniture')
   }
+  
 
 
 
@@ -23,19 +40,19 @@ function AddFurniture() {
             <form onSubmit={handleSubmit}>
                 <div>
                     <label>Title</label>
-                    <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} />
+                    <input type="text" value={formData.title} name="title" onChange={handleChange} />
                 </div>
                 <div>
                     <label>Description</label>
-                    <textarea value={description} onChange={(e) => setDescription(e.target.value)} />
+                    <textarea value={formData.description} name="description" onChange={handleChange} />
                 </div>
                 <div>
                     <label>Price</label>
-                    <input type="number" value={price} onChange={(e) => setPrice(e.target.value)} />
+                    <input type="number" value={formData.price} name="price" onChange={handleChange} />
                 </div>
                 <div>
                     <label>Condition</label>
-                    <select value={condition} onChange={(e) => setCondition(e.target.value)}>
+                    <select value={formData.condition} name="condition" onChange={handleChange}>
                         <option value="">Select condition</option>
                         <option value="new">New</option>
                         <option value="used">like new</option>
@@ -50,7 +67,7 @@ function AddFurniture() {
                 </div>
                 <div>
                     <label>Category</label>
-                    <select value={category} onChange={(e) => setCategory(e.target.value)}>
+                    <select value={formData.category} name="category" onChange={handleChange}>
                         <option value="">Select category</option>
                         <option value="Living room">Living room</option>
                         <option value="Bedroom">Bedroom</option>
@@ -65,7 +82,7 @@ function AddFurniture() {
                 </div>
                 <div>
                     <label>Status</label>
-                    <select value={status} onChange={(e) => setStatus(e.target.value)}>
+                    <select value={formData.status} name="status" onChange={handleChange}>
                         <option value="">Select status</option>
                         <option value="Available">Available</option>
                         <option value="Sold">Sold</option>
@@ -73,11 +90,11 @@ function AddFurniture() {
                 </div>
                 <div>
                     <label>Location</label>
-                    <LocationPicker location={location} setLocation={setLocation} />
+                    <LocationPicker location={formData.location} setLocation={(location) => setFormData({...formData, location})} />
                 </div>
                 <div>
                     <label>Image URL</label>
-                    <input type="text" value={image} onChange={(e) => setImage(e.target.value)} />
+                    <input type="text" value={formData.image} name="image" onChange={handleChange} />
                 </div>
                 <button type="submit">Add Furniture</button>
             </form>
