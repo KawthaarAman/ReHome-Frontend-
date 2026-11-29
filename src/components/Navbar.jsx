@@ -14,6 +14,7 @@ function Navbar() {
           <Link to='/furniture/add'>Add Furniture</Link>
           <Link to='/furniture/my'>My Furniture</Link>
           <Link to='/furniture'>All Furniture</Link>
+          <Link to='/exchanges'>All Exchanges</Link>
 
 
           <button onClick={logout}>Sign Out</button>
