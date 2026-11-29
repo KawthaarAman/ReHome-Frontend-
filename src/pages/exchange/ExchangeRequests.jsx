@@ -6,10 +6,16 @@ import { Link } from "react-router"
 function ExchangeRequests() {
     const { user } = useAuth()
     const [exchanges, setExchanges] = useState([])
+    const [error, setError] = useState('')
 
     async function loadExchanges() {
-        const response = await getAllExchanges()
-        setExchanges(response)
+        try{
+            const response = await getAllExchanges()
+            setExchanges(response)
+        }
+        catch(err){
+            setError(err)
+        }
     }
 
     useEffect(()=>{
@@ -17,22 +23,72 @@ function ExchangeRequests() {
     },[])
 
     const handleRespond = async (id, status)=>{
-        await updateExchange(id, {status})
-        loadExchanges()
+        try{
+            setError('')
+            await updateExchange(id, {status})
+            loadExchanges()
+        }
+        catch(err){
+            setError(err)
+        }
     }
+
+    const handleDelete = async (id)=>{
+        try{
+            setError('')
+            await deleteExchange(id)
+            loadExchanges()
+        }
+        catch(err){
+            setError(err)
+        }
+    }
+
+    const incoming = exchanges.filter((oneExchange)=>oneExchange.receiver._id === user._id)
+    const outgoing = exchanges.filter((oneExchange)=>oneExchange.sender._id === user._id)
 
   return (
     <div>
         <h1>All Exchanges</h1>
+        {error && <p>{error}</p>}
 
-        {exchanges.map((oneExchange)=>
+        <h2>Incoming Requests</h2>
+        {incoming.length === 0 && <p>No incoming requests.</p>}
+        {incoming.map((oneExchange)=>
         <div key={oneExchange._id}>
-            <h2>{oneExchange.requestedFurniture.title}</h2>
-            <p>Offering: {oneExchange.offeredFurniture.title}</p>
+            <h3>{oneExchange.requestedFurniture.title}</h3>
+            <p>{oneExchange.sender.username} is offering: {oneExchange.offeredFurniture.title}</p>
             <p>{oneExchange.status}</p>
             <Link to={`/exchanges/${oneExchange._id}`}>See Details</Link>
-            <button onClick={handleRespond('accepted')}>Accept</button>
-            <button onClick={handleRespond('rejected')}>Reject</button>
+
+            {oneExchange.status === 'pending' && (
+                <>
+                    <button onClick={()=>handleRespond(oneExchange._id, 'accepted')}>Accept</button>
+                    <button onClick={()=>handleRespond(oneExchange._id, 'rejected')}>Reject</button>
+                </>
+            )}
+        </div>
+        )}
+
+        <h2>My Requests</h2>
+        {outgoing.length === 0 && <p>No outgoing requests.</p>}
+        {outgoing.map((oneExchange)=>
+        <div key={oneExchange._id}>
+            <h3>{oneExchange.requestedFurniture.title}</h3>
+            <p>Offering: {oneExchange.offeredFurniture.title}</p>
+            <p>{oneExchange.status}</p>
+
+            {oneExchange.receiver.phone && <p>Contact: {oneExchange.receiver.phone}</p>}
+
+            <Link to={`/exchanges/${oneExchange._id}`}>See Details</Link>
+
+            {oneExchange.status === 'pending' && (
+                <button onClick={()=>handleDelete(oneExchange._id)}>Delete Request</button>
+            )}
+            {oneExchange.status === 'accepted' && (
+                <button onClick={()=>handleRespond(oneExchange._id, 'completed')}>Mark as Received</button>
+            )}
+            
         </div>
         )}
     </div>
