@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react"
-import api from "../services/api"
-import { useAuth } from "../context/AuthContext"
+import { useEffect, useState } from "react";
+import api from "../services/api";
+import { useAuth } from "../context/AuthContext";
 
 function Reviews() {
   const { user } = useAuth()
@@ -193,10 +193,10 @@ function Reviews() {
         prevReviews.map((review) =>
           review._id === reviewId
             ? {
-                ...review,
-                rating: Number(editRating),
-                comment: editComment.trim()
-              }
+              ...review,
+              rating: Number(editRating),
+              comment: editComment.trim()
+            }
             : review
         )
       )
@@ -249,8 +249,8 @@ function Reviews() {
       <h1>Reviews</h1>
       <p>See what users say about their exchange experiences.</p>
 
-      {error && <p>{error}</p>}
-      {success && <p>{success}</p>}
+      {error && <p className="error-message">{error}</p>}
+      {success && <p className="success-message">{success}</p>}
 
       {/* Add Review Form */}
       {user && (
