@@ -12,7 +12,7 @@ function AddFurniture() {
     price: "",
     imageUrl: "",
     condition: "",
-    location: "",
+    location: null,
     category: "",
     status: ""
   });
@@ -108,9 +108,23 @@ function AddFurniture() {
                     <LocationPicker location={formData.location} setLocation={(location) => setFormData({...formData, location})} />
                 </div>
                 <div>
-                    <label>Image URL</label>
-                    <input type="text" value={formData.imageUrl} name="imageUrl" onChange={handleChange} />
-                </div>
+    <label>Image URL</label>
+    <input
+        type="text"
+        name="imageUrl"
+        value={formData.imageUrl}
+        onChange={handleChange}
+    />
+</div>
+<div>
+    <label>Owner</label>
+    <input
+        type="text"
+        name="owner"
+        value={formData.owner}
+        onChange={handleChange}
+    />
+</div>
                 <button type="submit">Add Furniture</button>
             </form>
         </div>
