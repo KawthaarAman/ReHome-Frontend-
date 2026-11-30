@@ -37,7 +37,6 @@ function MyFurniture() {
         <div>
             <h1>My Furniture</h1>
 
-            <button onClick={handleChange}>Refresh</button>
 
             {furniture.length === 0 ? (
                 <p>You haven't posted any furniture yet.</p>
@@ -65,14 +64,7 @@ function MyFurniture() {
                                 width="200"
                             />
 
-                            <br />
-
-                            <Link to={`/furniture/${furnitureItem._id}`}>
-                                View Details
-                            </Link>
-
-                            {" | "}
-
+                           
                             <Link to={`/furniture/${furnitureItem._id}/edit`}>
                                 Edit
                             </Link>
