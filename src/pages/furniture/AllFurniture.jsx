@@ -1,9 +1,9 @@
 
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getAllFurniture } from "../../services/furniture";
-import { useAuth } from "../../context/AuthContext"; 
+import { useAuth } from "../../context/AuthContext";
+
 function AllFurniture() {
     const { user } = useAuth();
     const [furniture, setFurniture] = useState([]);
@@ -13,7 +13,6 @@ function AllFurniture() {
             const allFurniture = await getAllFurniture();
 
             console.log("All Furniture:", allFurniture);
-            console.log("Image URL:", allFurniture[0]?.imageUrl);
 
             setFurniture(allFurniture);
         } catch (error) {
@@ -32,38 +31,61 @@ function AllFurniture() {
             <button onClick={handlechange}>Refresh</button>
 
             <ul>
-                {furniture.map((furnitureItem) => (
-                    <li key={furnitureItem._id}>
-                        <h2>{furnitureItem.title}</h2>
-                        <p>{furnitureItem.description}</p>
-                        <p>Price: {furnitureItem.price}</p>
-                        <p>Category: {furnitureItem.category}</p>
-                        <p>Condition: {furnitureItem.condition}</p>
-                        <p>Status: {furnitureItem.status}</p>
+                {furniture.map((furnitureItem) => {
+                    const ownerId =
+                        furnitureItem.owner?._id || furnitureItem.owner;
 
-                        <img
-                            src={furnitureItem.imageUrl}
-                            alt={furnitureItem.title}
-                            width="200"
-                        />
-                        <p>By: {furnitureItem.owner?.name || furnitureItem.owner}</p>
+                    const isOwner =
+                        user && ownerId &&
+                        String(user._id) === String(ownerId);
 
-                        <br />
-                     {user &&
-    furnitureItem.owner &&
-    user._id === (furnitureItem.owner._id || furnitureItem.owner) && (
-        <>
-            <span>(You own this)</span>
-            <Link to={`/furniture/${furnitureItem._id}/edit`}>
-                Edit
-            </Link>
-        </>
-    )}
-    
+                    return (
+                        <li key={furnitureItem._id}>
+                            <h2>{furnitureItem.title}</h2>
 
-                        
-                    </li>
-                ))}
+                            <p>{furnitureItem.description}</p>
+                            <p>Price: {furnitureItem.price}</p>
+                            <p>Category: {furnitureItem.category}</p>
+                            <p>Condition: {furnitureItem.condition}</p>
+                            <p>Status: {furnitureItem.status}</p>
+
+                            <p>
+                                Location: {furnitureItem.location?.address || "N/A"}
+                            </p>
+
+                            <p>
+                                Posted by: {
+                                    furnitureItem.owner?.username ||
+                                    furnitureItem.owner?.name ||
+                                    "N/A"
+                                }
+                            </p>
+
+                            <img
+                                src={furnitureItem.imageUrl}
+                                alt={furnitureItem.title}
+                                width="200"
+                            />
+
+                            <br />
+
+                            <Link to={`/furniture/${furnitureItem._id}`}>
+                                View Details
+                            </Link>
+
+                            {isOwner && (
+                                <>
+                                    <span> (You own this) </span>
+
+                                    <Link to={`/furniture/${furnitureItem._id}/edit
+                                    `}>
+                                        Edit
+                                    </Link>
+                                </>
+                            )}
+                        </li>
+                    );
+                })}
             </ul>
         </div>
     );
