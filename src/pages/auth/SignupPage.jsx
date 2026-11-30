@@ -11,10 +11,11 @@ function Signup() {
   const [formData, setFormData] = useState({
     username: "",
     password: "",
-    passwordConf: ""
+    passwordConf: "",
+    phone: ""
   })
 
-  const { username, password, passwordConf } = formData
+  const { username, password, passwordConf, phone } = formData
 
   // Handle input changes
   function handleChange(event) {
@@ -109,6 +110,20 @@ function Signup() {
             name="passwordConf"
             onChange={handleChange}
             placeholder="Confirm your password"
+            required
+          />
+        </div>
+
+        <div className="auth-field">
+          <label htmlFor="phone">Phone Number</label>
+
+          <input
+            type="phone"
+            id="phone"
+            value={phone}
+            name="phone"
+            onChange={handleChange}
+            placeholder="Your phone number"
             required
           />
         </div>
