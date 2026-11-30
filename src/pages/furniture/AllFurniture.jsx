@@ -77,7 +77,8 @@ function AllFurniture() {
                                 <>
                                     <span> (You own this) </span>
 
-                                    <Link to={`/furniture/${furnitureItem._id}/edit`}>
+                                    <Link to={`/furniture/${furnitureItem._id}/edit
+                                    `}>
                                         Edit
                                     </Link>
                                 </>

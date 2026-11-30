@@ -1,5 +1,4 @@
 
-
 import LocationPicker from "../../components/LocationPicker";
 import { createNewFurniture } from "../../services/furniture";
 import { useNavigate } from "react-router";
@@ -44,15 +43,17 @@ function AddFurniture() {
 
             const createdFurniture = await createNewFurniture({
                 ...formData,
-                price: Number(formData.price),
-                owner: user._id
+                price: Number(formData.price)
             });
 
             console.log("Created Furniture:", createdFurniture);
+
+            alert("Furniture added successfully!");
+
             navigate("/Furniture");
 
         } catch (error) {
-            console.log("Error:", error);
+            console.log("Error:", error.response?.data || error);
             alert("Failed to add furniture");
         }
     }
@@ -62,6 +63,7 @@ function AddFurniture() {
             <h1>Add Furniture</h1>
 
             <form onSubmit={handleSubmit}>
+
                 <div>
                     <label>Title</label>
                     <input
@@ -69,6 +71,7 @@ function AddFurniture() {
                         name="title"
                         value={formData.title}
                         onChange={handleChange}
+                        required
                     />
                 </div>
 
@@ -78,6 +81,7 @@ function AddFurniture() {
                         name="description"
                         value={formData.description}
                         onChange={handleChange}
+                        required
                     />
                 </div>
 
@@ -88,6 +92,8 @@ function AddFurniture() {
                         name="price"
                         value={formData.price}
                         onChange={handleChange}
+                        min="0"
+                        required
                     />
                 </div>
 
@@ -97,6 +103,7 @@ function AddFurniture() {
                         name="condition"
                         value={formData.condition}
                         onChange={handleChange}
+                        required
                     >
                         <option value="">Select condition</option>
                         <option value="New">New</option>
@@ -113,6 +120,7 @@ function AddFurniture() {
                         name="category"
                         value={formData.category}
                         onChange={handleChange}
+                        required
                     >
                         <option value="">Select category</option>
                         <option value="Living room">Living room</option>
@@ -133,6 +141,7 @@ function AddFurniture() {
                         name="status"
                         value={formData.status}
                         onChange={handleChange}
+                        required
                     >
                         <option value="">Select status</option>
                         <option value="Available">Available</option>
@@ -145,7 +154,10 @@ function AddFurniture() {
                     <LocationPicker
                         location={formData.location}
                         setLocation={(location) =>
-                            setFormData({ ...formData, location })
+                            setFormData({
+                                ...formData,
+                                location
+                            })
                         }
                     />
                 </div>
@@ -153,15 +165,16 @@ function AddFurniture() {
                 <div>
                     <label>Image URL</label>
                     <input
-                        type="text"
+                        type="url"
                         name="imageUrl"
                         value={formData.imageUrl}
                         onChange={handleChange}
+                        required
                     />
                 </div>
 
                 <div>
-                    <label>Username</label>
+                    <label>By:</label>
                     <input
                         type="text"
                         value={user?.username || ""}
@@ -169,7 +182,10 @@ function AddFurniture() {
                     />
                 </div>
 
-                <button type="submit">Add Furniture</button>
+                <button type="submit">
+                    Add Furniture
+                </button>
+
             </form>
         </div>
     );
