@@ -37,7 +37,7 @@ function MyFurniture() {
         <div>
             <h1>My Furniture</h1>
 
-            <button onClick={handleChange}>Refresh</button>
+        
 
             {furniture.length === 0 ? (
                 <p>You haven't posted any furniture yet.</p>
