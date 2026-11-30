@@ -1,19 +1,16 @@
 
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getAllFurniture } from "../../services/furniture";
-import { useAuth } from "../../context/AuthContext";
 
 function AllFurniture() {
-    const { user } = useAuth();
     const [furniture, setFurniture] = useState([]);
 
-    async function handlechange() {
+    async function handleChange() {
         try {
             const allFurniture = await getAllFurniture();
-
             console.log("All Furniture:", allFurniture);
-
             setFurniture(allFurniture);
         } catch (error) {
             console.log("Error loading furniture:", error);
@@ -21,25 +18,20 @@ function AllFurniture() {
     }
 
     useEffect(() => {
-        handlechange();
+        handleChange();
     }, []);
 
     return (
         <div>
             <h1>All Furniture</h1>
 
-            <button onClick={handlechange}>Refresh</button>
+            <button onClick={handleChange}>Refresh</button>
 
-            <ul>
-                {furniture.map((furnitureItem) => {
-                    const ownerId =
-                        furnitureItem.owner?._id || furnitureItem.owner;
-
-                    const isOwner =
-                        user && ownerId &&
-                        String(user._id) === String(ownerId);
-
-                    return (
+            {furniture.length === 0 ? (
+                <p>No furniture available.</p>
+            ) : (
+                <ul>
+                    {furniture.map((furnitureItem) => (
                         <li key={furnitureItem._id}>
                             <h2>{furnitureItem.title}</h2>
 
@@ -50,7 +42,8 @@ function AllFurniture() {
                             <p>Status: {furnitureItem.status}</p>
 
                             <p>
-                                Location: {furnitureItem.location?.address || "N/A"}
+                                Location: {furnitureItem.location?.lat},{" "}
+                                {furnitureItem.location?.lng}
                             </p>
 
                             <p>
@@ -69,24 +62,13 @@ function AllFurniture() {
 
                             <br />
 
-                            <Link to={`/furniture/${furnitureItem._id}`}>
-                                View Details
-                            </Link>
+                           
 
-                            {isOwner && (
-                                <>
-                                    <span> (You own this) </span>
 
-                                    <Link to={`/furniture/${furnitureItem._id}/edit
-                                    `}>
-                                        Edit
-                                    </Link>
-                                </>
-                            )}
                         </li>
-                    );
-                })}
-            </ul>
+                    ))}
+                </ul>
+            )}
         </div>
     );
 }
