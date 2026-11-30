@@ -65,13 +65,9 @@ function MyFurniture() {
                                 width="200"
                             />
 
-                            <br />
+                          
 
-                            <Link to={`/furniture/${furnitureItem._id}`}>
-                                View Details
-                            </Link>
-
-                            {" | "}
+                           
 
                             <Link to={`/furniture/${furnitureItem._id}/edit`}>
                                 Edit
