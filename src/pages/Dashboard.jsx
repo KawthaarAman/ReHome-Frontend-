@@ -1,9 +1,47 @@
-import { useAuth } from "../context/AuthContext";
-import { useEffect, useState } from "react";
-import api from "../services/api";
+import { useAuth } from "../context/AuthContext"
+import { useEffect, useState } from "react"
+import api from "../services/api"
+
+function getFurnitureIcon(category) {
+  const categoryName = category?.toLowerCase() || ""
+
+  if (categoryName.includes("sofa") || categoryName.includes("living")) {
+    return "🛋️"
+  }
+
+  if (categoryName.includes("bed") || categoryName.includes("bedroom")) {
+    return "🛏️"
+  }
+
+  if (categoryName.includes("table") || categoryName.includes("dining")) {
+    return "🍽️"
+  }
+
+  if (categoryName.includes("chair")) {
+    return "🪑"
+  }
+
+  if (categoryName.includes("desk") || categoryName.includes("office")) {
+    return "🖥️"
+  }
+
+  if (categoryName.includes("storage") || categoryName.includes("cabinet")) {
+    return "🗄️"
+  }
+
+  if (categoryName.includes("decor")) {
+    return "🪴"
+  }
+
+  if (categoryName.includes("lamp") || categoryName.includes("lighting")) {
+    return "💡"
+  }
+
+  return "🪑"
+}
 
 function Dashboard() {
-  const { user } = useAuth();
+  const { user } = useAuth()
 
   const [stats, setStats] = useState(null)
   const [recentFurniture, setRecentFurniture] = useState([])
@@ -144,7 +182,26 @@ function Dashboard() {
           <div className="furniture-grid">
             {recentFurniture.map((item) => (
               <div className="furniture-card" key={item._id}>
-                <div className="furniture-card-placeholder">🪑</div>
+                <div className="furniture-card-image-container">
+                  {item.imageUrl ? (
+                    <img
+                      src={item.imageUrl}
+                      alt={item.title}
+                      className="furniture-card-image"
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none"
+                        e.currentTarget.nextElementSibling.style.display = "flex"
+                      }}
+                    />
+                  ) : null}
+
+                  <div
+                    className="furniture-card-placeholder"
+                    style={{ display: item.imageUrl ? "none" : "flex" }}
+                  >
+                    {getFurnitureIcon(item.category)}
+                  </div>
+                </div>
 
                 <div className="furniture-card-content">
                   <h3>{item.title}</h3>
@@ -162,7 +219,7 @@ function Dashboard() {
         )}
       </section>
     </main>
-  );
+  )
 }
 
-export default Dashboard;
+export default Dashboard

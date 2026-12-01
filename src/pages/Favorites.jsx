@@ -24,7 +24,7 @@ function Favorites() {
     fetchFavorites()
   }, [])
 
-  // Remove a furniture item from favorites
+  // Remove favorite
   const handleRemoveFavorite = async (favoriteId) => {
     try {
       setDeletingId(favoriteId)
@@ -46,7 +46,7 @@ function Favorites() {
   // Loading state
   if (loading) {
     return (
-      <main>
+      <main className="favorites-page">
         <p>Loading favorites...</p>
       </main>
     )
@@ -76,31 +76,60 @@ function Favorites() {
         </div>
       ) : (
         <div className="favorites-grid">
-          {favorites.map((favorite) => (
-            <div className="favorite-card" key={favorite._id}>
-              <div className="favorite-card-content">
-                <h3>{favorite.furniture?.title || "Furniture item"}</h3>
+          {favorites.map((favorite) => {
+            const furniture = favorite.furniture
 
-                <p>
-                  {favorite.furniture?.description ||
-                    "No description available."}
-                </p>
+            return (
+              <div className="favorite-card" key={favorite._id}>
+                <div className="favorite-card-content">
+                  <h3>{furniture?.title || "Furniture item"}</h3>
 
-                {favorite.furniture?.category && (
-                  <p>Category: {favorite.furniture.category}</p>
-                )}
+                  <p>
+                    {furniture?.description || "No description available."}
+                  </p>
 
-                <button
-                  onClick={() => handleRemoveFavorite(favorite._id)}
-                  disabled={deletingId === favorite._id}
-                >
-                  {deletingId === favorite._id
-                    ? "Removing..."
-                    : "Remove from Favorites"}
-                </button>
+                  <p>
+                    Price: {furniture?.price ?? "Not specified"}
+                  </p>
+
+                  <p>
+                    Category: {furniture?.category || "Not specified"}
+                  </p>
+
+                  <p>
+                    Condition: {furniture?.condition || "Not specified"}
+                  </p>
+
+                  <p>
+                    Status: {furniture?.status || "Not specified"}
+                  </p>
+
+                  <p>
+                    Location: {typeof furniture?.location === "object"
+                      ? `${furniture.location.lat}, ${furniture.location.lng}`
+                      : furniture?.location || "Not specified"}
+                  </p>
+
+                  {furniture?.imageUrl && (
+                    <img
+                      src={furniture.imageUrl}
+                      alt={furniture.title}
+                      className="favorite-image"
+                    />
+                  )}
+
+                  <button
+                    onClick={() => handleRemoveFavorite(favorite._id)}
+                    disabled={deletingId === favorite._id}
+                  >
+                    {deletingId === favorite._id
+                      ? "Removing..."
+                      : "Remove from Favorites"}
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       )}
     </main>
