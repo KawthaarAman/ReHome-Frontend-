@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getAllFurniture } from "../../services/furniture";
+import ExchangeRequestForm from "../exchange/ExchangeRequestForm"
 import {
     getFavorites,
     addFavorite,
@@ -104,6 +105,43 @@ function AllFurniture() {
                 <p>No furniture available.</p>
             ) : (
                 <ul>
+                    {furniture.map((furnitureItem) => (
+                        <li key={furnitureItem._id}>
+                            <h2>{furnitureItem.title}</h2>
+
+                            <p>{furnitureItem.description}</p>
+                            <p>Price: {furnitureItem.price}</p>
+                            <p>Category: {furnitureItem.category}</p>
+                            <p>Condition: {furnitureItem.condition}</p>
+                            <p>Status: {furnitureItem.status}</p>
+
+                            <p>
+                                Location: {furnitureItem.location?.lat},{" "}
+                                {furnitureItem.location?.lng}
+                            </p>
+
+                            <p>
+                                Posted by: {
+                                    furnitureItem.owner?.username ||
+                                    furnitureItem.owner?.name ||
+                                    "N/A"
+                                }
+                            </p>
+
+                            <img
+                                src={furnitureItem.imageUrl}
+                                alt={furnitureItem.title}
+                                width="200"
+                            />
+
+                            <ExchangeRequestForm furniture={furnitureItem} />
+                            <br />
+
+                           
+
+
+                        </li>
+                    ))}
                     {furniture.map((furnitureItem) => {
                         const isFavorite = favorites.some(
                             (favorite) =>
