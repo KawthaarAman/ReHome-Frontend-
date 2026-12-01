@@ -43,6 +43,9 @@ function ExchangeRequestForm({furniture}) {
         }
     }
 
+    if(String(furniture.owner?._id ?? furniture.owner) === String(user._id)) return null
+    if(furniture.status !== 'Available') return <p>This item is no longer available.</p>
+
   return (
     <div>
         <form onSubmit={handleSubmit}>
@@ -73,6 +76,8 @@ function ExchangeRequestForm({furniture}) {
                     <textarea 
                         name="message" 
                         id="message"
+                        value={message}
+                        onChange={(message) => setMessage(message.target.value)}
                     />
 
                     <button>Send Request</button>
