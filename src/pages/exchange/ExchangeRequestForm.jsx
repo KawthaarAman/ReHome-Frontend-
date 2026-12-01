@@ -60,11 +60,12 @@ function ExchangeRequestForm({furniture}) {
                         name="offeredFurniture" 
                         id="offeredFurniture"
                         value={offeredFurniture}
+                        onChange={(furniture) => setOfferedFurniture(furniture.target.value)}
                         required
                     >
                         <option value=''>Select furniture</option>
                         {myFurniture.map((oneItem)=>
-                            <option value={oneItem._id}>{oneItem.title}</option>
+                            <option value={oneItem._id} key={oneItem._id}>{oneItem.title}</option>
                         )}
                     </select>
 

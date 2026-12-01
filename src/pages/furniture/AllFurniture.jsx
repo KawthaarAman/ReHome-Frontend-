@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { getAllFurniture } from "../../services/furniture";
+import ExchangeRequestForm from "../exchange/ExchangeRequestForm"
 
 function AllFurniture() {
     const [furniture, setFurniture] = useState([]);
@@ -60,6 +61,7 @@ function AllFurniture() {
                                 width="200"
                             />
 
+                            <ExchangeRequestForm furniture={furnitureItem} />
                             <br />
 
                            
