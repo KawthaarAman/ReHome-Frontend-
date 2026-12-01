@@ -54,6 +54,7 @@ function MyFurniture() {
                             <p>Status: {furnitureItem.status}</p>
 
                             <p>
+                                
     📍 Location:{" "}
     {furnitureItem.location?.lat != null &&
     furnitureItem.location?.lng != null ? (
