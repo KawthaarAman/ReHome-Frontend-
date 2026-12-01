@@ -23,7 +23,10 @@ function ExchangeDetails() {
         loadExchange()
     },[id])
 
-    const isRequester = exchange.sender._id === user._id
+    if(error) return <p>{error}</p>
+    if(!exchange) return <p>Loading...</p>
+
+    const isRequester = user && exchange.sender._id === user._id
 
   return (
     <div>

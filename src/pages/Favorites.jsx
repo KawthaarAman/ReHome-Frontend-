@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import api from "../services/api";
+import { useEffect, useState } from "react"
+import { getFavorites, deleteFavorite } from "../services/favorites"
 
 function Favorites() {
   const [favorites, setFavorites] = useState([])
@@ -9,10 +9,10 @@ function Favorites() {
 
   // Get user's favorites
   useEffect(() => {
-    const getFavorites = async () => {
+    const fetchFavorites = async () => {
       try {
-        const response = await api.get("/api/favorites")
-        setFavorites(response.data)
+        const data = await getFavorites()
+        setFavorites(data)
       } catch (error) {
         console.log("Favorites error:", error.response?.data || error.message)
         setError("Failed to load favorites.")
@@ -21,15 +21,16 @@ function Favorites() {
       }
     }
 
-    getFavorites()
+    fetchFavorites()
   }, [])
 
   // Remove a furniture item from favorites
   const handleRemoveFavorite = async (favoriteId) => {
     try {
       setDeletingId(favoriteId)
+      setError("")
 
-      await api.delete(`/api/favorites/${favoriteId}`)
+      await deleteFavorite(favoriteId)
 
       setFavorites((prevFavorites) =>
         prevFavorites.filter((favorite) => favorite._id !== favoriteId)
@@ -54,9 +55,9 @@ function Favorites() {
   // Error state
   if (error && favorites.length === 0) {
     return (
-      <main>
+      <main className="favorites-page">
         <h1>My Favorites</h1>
-        <p>{error}</p>
+        <p className="error-message">{error}</p>
       </main>
     )
   }
@@ -65,6 +66,8 @@ function Favorites() {
     <main className="favorites-page">
       <h1>My Favorites</h1>
       <p>Furniture you saved for later.</p>
+
+      {error && <p className="error-message">{error}</p>}
 
       {favorites.length === 0 ? (
         <div className="favorites-empty">
@@ -104,4 +107,4 @@ function Favorites() {
   )
 }
 
-export default Favorites;
+export default Favorites
