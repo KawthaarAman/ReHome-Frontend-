@@ -95,17 +95,29 @@ function AllFurniture() {
         return <p>Loading furniture...</p>;
     }
 
-    return (
-        <div>
-            <h1>All Furniture</h1>
+   
+return (
+    <div>
+        <h1>All Furniture</h1>
 
-            <Link to="/favorites">❤️ My Favorites</Link>
+        <Link to="/favorites">❤️ My Favorites</Link>
 
-            {furniture.length === 0 ? (
-                <p>No furniture available.</p>
-            ) : (
-                <ul>
-                    {furniture.map((furnitureItem) => (
+        {furniture.length === 0 ? (
+            <p>No furniture available.</p>
+        ) : (
+            <ul>
+                {furniture.map((furnitureItem) => {
+                    const isFavorite = favorites.some(
+                        (favorite) =>
+                            String(
+                                favorite.furniture?._id ||
+                                favorite.furniture
+                            ) === String(furnitureItem._id)
+                    );
+
+                    const location = furnitureItem.location;
+
+                    return (
                         <li key={furnitureItem._id}>
                             <h2>{furnitureItem.title}</h2>
 
@@ -116,16 +128,26 @@ function AllFurniture() {
                             <p>Status: {furnitureItem.status}</p>
 
                             <p>
-                                Location: {furnitureItem.location?.lat},{" "}
-                                {furnitureItem.location?.lng}
+                                📍 Location:{" "}
+                                {location?.lat != null &&
+                                location?.lng != null ? (
+                                    <a
+                                        href={`https://www.google.com/maps?q=${location.lat},${location.lng}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        View on Google Maps
+                                    </a>
+                                ) : (
+                                    "Location not available"
+                                )}
                             </p>
 
                             <p>
-                                Posted by: {
-                                    furnitureItem.owner?.username ||
+                                Posted by:{" "}
+                                {furnitureItem.owner?.username ||
                                     furnitureItem.owner?.name ||
-                                    "N/A"
-                                }
+                                    "N/A"}
                             </p>
 
                             <img
@@ -134,86 +156,32 @@ function AllFurniture() {
                                 width="200"
                             />
 
-                            <ExchangeRequestForm furniture={furnitureItem} />
-                            <br />
+                            {/* Favorite Button */}
+                            <button
+                                onClick={() =>
+                                    handleFavorite(furnitureItem._id)
+                                }
+                                disabled={
+                                    favoriteLoading === furnitureItem._id
+                                }
+                            >
+                                {favoriteLoading === furnitureItem._id
+                                    ? "Please wait..."
+                                    : isFavorite
+                                    ? "❤️ Remove Favorite"
+                                    : "♡ Add to Favorites"}
+                            </button>
 
-                           
-
-
+                            {/* Exchange Button / Form */}
+                            <ExchangeRequestForm
+                                furniture={furnitureItem}
+                            />
                         </li>
-                    ))}
-                    {furniture.map((furnitureItem) => {
-                        const isFavorite = favorites.some(
-                            (favorite) =>
-                                String(
-                                    favorite.furniture?._id ||
-                                    favorite.furniture
-                                ) === String(furnitureItem._id)
-                        );
-
-                        const location = furnitureItem.location;
-
-                        return (
-                            <li key={furnitureItem._id}>
-                                <h2>{furnitureItem.title}</h2>
-
-                                <p>{furnitureItem.description}</p>
-                                <p>Price: {furnitureItem.price}</p>
-                                <p>Category: {furnitureItem.category}</p>
-                                <p>Condition: {furnitureItem.condition}</p>
-                                <p>Status: {furnitureItem.status}</p>
-
-                                <p>
-                                    📍 Location:{" "}
-                                    {location?.lat != null &&
-                                    location?.lng != null ? (
-                                        <a
-                                            href={`https://www.google.com/maps?q=${location.lat},${location.lng}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                        >
-                                            View on Google Maps
-                                        </a>
-                                    ) : (
-                                        "Location not available"
-                                    )}
-                                </p>
-
-                                <p>
-                                    Posted by:{" "}
-                                    {furnitureItem.owner?.username ||
-                                        furnitureItem.owner?.name ||
-                                        "N/A"}
-                                </p>
-
-                                <img
-                                    src={furnitureItem.imageUrl}
-                                    alt={furnitureItem.title}
-                                    width="200"
-                                />
-
-
-                                <button
-                                    onClick={() =>
-                                        handleFavorite(furnitureItem._id)
-                                    }
-                                    disabled={
-                                        favoriteLoading === furnitureItem._id
-                                    }
-                                >
-                                    {favoriteLoading === furnitureItem._id
-                                        ? "Please wait..."
-                                        : isFavorite
-                                        ? "❤️ Remove Favorite"
-                                        : "♡ Add to Favorites"}
-                                </button>
-                            </li>
-                        );
-                    })}
-                </ul>
-            )}
-        </div>
-    );
+                    );
+                })}
+            </ul>
+        )}
+    </div>
+);
 }
-
 export default AllFurniture;
