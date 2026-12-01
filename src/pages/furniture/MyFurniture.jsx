@@ -16,7 +16,7 @@ function MyFurniture() {
 
             // Show only furniture owned by the logged-in user
             const myFurniture = allFurniture.filter((item) => {
-                const ownerId = item.owner?._id || item.owner;
+                const ownerId = item.owner?._id || item.owner;  
 
                 return user && String(ownerId) === String(user._id);
             });
@@ -54,10 +54,21 @@ function MyFurniture() {
                             <p>Status: {furnitureItem.status}</p>
 
                             <p>
-                                Location:{" "}
-                                {furnitureItem.location?.lat},{" "}
-                                {furnitureItem.location?.lng}
-                            </p>
+                                
+    📍 Location:{" "}
+    {furnitureItem.location?.lat != null &&
+    furnitureItem.location?.lng != null ? (
+        <a
+            href={`https://www.google.com/maps?q=${furnitureItem.location.lat},${furnitureItem.location.lng}`}
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            View on Google Maps
+        </a>
+    ) : (
+        "Location not available"
+    )}
+</p>
 
                             <img
                                 src={furnitureItem.imageUrl}
@@ -65,10 +76,7 @@ function MyFurniture() {
                                 width="200"
                             />
 
-                          
-
-                           
-
+                        
                             <Link to={`/furniture/${furnitureItem._id}/edit`}>
                                 Edit
                             </Link>
