@@ -104,11 +104,25 @@ function Favorites() {
                     Status: {furniture?.status || "Not specified"}
                   </p>
 
-                  <p>
-                    Location: {typeof furniture?.location === "object"
-                      ? `${furniture.location.lat}, ${furniture.location.lng}`
-                      : furniture?.location || "Not specified"}
-                  </p>
+                  {furniture?.location && (
+                    <p className="favorite-location">
+                      📍 Location:{" "}
+                      {typeof furniture.location === "object" &&
+                        furniture.location.lat &&
+                        furniture.location.lng ? (
+                        <a
+                          href={`https://www.google.com/maps?q=${furniture.location.lat},${furniture.location.lng}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="location-button"
+                        >
+                          View on Google Maps
+                        </a>
+                      ) : (
+                        furniture.location
+                      )}
+                    </p>
+                  )}
 
                   {furniture?.imageUrl && (
                     <img
