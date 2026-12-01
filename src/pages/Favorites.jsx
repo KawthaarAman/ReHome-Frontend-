@@ -105,7 +105,9 @@ function Favorites() {
                   </p>
 
                   <p>
-                    Location: {furniture?.location || "Not specified"}
+                    Location: {typeof furniture?.location === "object"
+                      ? `${furniture.location.lat}, ${furniture.location.lng}`
+                      : furniture?.location || "Not specified"}
                   </p>
 
                   {furniture?.imageUrl && (
