@@ -2494,3 +2494,26 @@ div:has(> h1:first-child):has(> h2)>p:first-of-type {
   font-size: 55px;
   background-color: #efedf4;
 }
+
+.favorite-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.location-button {
+  display: inline-block;
+  padding: 10px 16px;
+  background-color: #efedf4;
+  color: #48445c;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.location-button:hover {
+  background-color: #ded9e9;
+}
