@@ -37,6 +37,7 @@ function MyFurniture() {
         <div>
             <h1>My Furniture</h1>
 
+        
 
             {furniture.length === 0 ? (
                 <p>You haven't posted any furniture yet.</p>
@@ -64,7 +65,10 @@ function MyFurniture() {
                                 width="200"
                             />
 
+                          
+
                            
+
                             <Link to={`/furniture/${furnitureItem._id}/edit`}>
                                 Edit
                             </Link>
