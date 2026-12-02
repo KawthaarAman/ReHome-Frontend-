@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from 'react-router'
 import { createExchange } from "../../services/exchangeService";
 import { getAllFurniture } from "../../services/furniture";
 import { useAuth } from "../../context/AuthContext"
 
 function ExchangeRequestForm({furniture}) {
     const { user } = useAuth()
+    const navigate = useNavigate()
     const [myFurniture, setMyFurniture] = useState([])
     const [offeredFurniture, setOfferedFurniture] = useState('')
     const [message, setMessage] = useState('')
@@ -37,6 +39,8 @@ function ExchangeRequestForm({furniture}) {
             setSuccess('Exchange request sent')
             setOfferedFurniture('')
             setMessage('')
+
+            navigate('/exchanges')
         }
         catch(err){
             setError(err)
