@@ -10,8 +10,8 @@ Users can create an account, browse available furniture, add their own furniture
 
 The application has not been deployed yet.
 
-- **Frontend:** Not deployed yet
-- **Backend API:** Not deployed yet
+- **Frontend:** [deployed frontend URL] (https://rehome-frontend.netlify.app/)
+- **Backend API:**[deploy backend URL] (https://rehome-backend-c8ub.onrender.com)
 - **Frontend Repository:** [ReHome Frontend](https://github.com/KawthaarAman/ReHome-Frontend-.git)
 - **Backend Repository:** [ReHome Backend](https://github.com/KawthaarAman/ReHome-Backend-.git)
 
