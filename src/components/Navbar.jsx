@@ -80,13 +80,13 @@ function Navbar() {
               <NavLink to="/exchanges" className={linkClass}>
                 Exchanges
               </NavLink>
+
+              {/* Reviews */}
+              <NavLink to="/reviews" className={linkClass}>
+                Reviews
+              </NavLink>
             </>
           )}
-
-          {/* Reviews */}
-          <NavLink to="/reviews" className={linkClass}>
-            Reviews
-          </NavLink>
 
         </div>
 
